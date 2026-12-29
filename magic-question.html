@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>魔法の質問</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "Hiragino Kaku Gothic ProN", sans-serif;
+    margin: 0;
+    padding: 20px;
+    background: linear-gradient(135deg, #f0f7ff 0%, #fff5e6 100%);
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  main {
+    width: 100%;
+    max-width: 640px;
+    padding: 40px 24px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    text-align: center;
+  }
+  h1 {
+    color: #333;
+    margin: 0;
+    font-size: 16px;
+  }
+  h1::after {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 4px;
+    margin: 12px auto 0;
+    border-radius: 2px;
+    background: #F28C26;
+  }
+  .question {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+    margin: 0;
+    color: #3373D9;
+    font-size: clamp(28px, 7.5vw, 42px);
+    font-weight: bold;
+    line-height: 1.5;
+  }
+  /* 言葉の切れ目（wbr）でだけ改行する */
+  .question span {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  button {
+    width: 100%;
+    max-width: 320px;
+    min-height: 56px;
+    padding: 12px 24px;
+    border: 0;
+    border-radius: 999px;
+    background: #3373D9;
+    color: white;
+    font: inherit;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  button:active { background: #285fb8; }
+  button:focus-visible {
+    outline: 3px solid #F28C26;
+    outline-offset: 3px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>魔法の質問</h1>
+  <p class="question" aria-live="polite"><span id="question">今日、いちばん<wbr>楽しみな<wbr>ことは何？</span></p>
+  <button type="button" id="next">ほかの質問</button>
+</main>
+<script>
+  // 「|」は改行してもよい場所。画面には出ない。
+  const questions = [
+    "今日、|いちばん|楽しみな|ことは何？",
+    "いま、|本当は|どうしたい？",
+    "最近、|うれしかった|ことは何？",
+    "何を|している|ときが|いちばん|楽しい？",
+    "ありがとうを|伝えたい人は|だれ？",
+    "自分の|好きな|ところは|どこ？",
+    "今日の|自分を、|どんな言葉で|ほめる？",
+    "いま、|わくわくする|ことは何？",
+    "どんな|一日に|なったら|うれしい？",
+    "明日の|自分に、|何を|プレゼント|する？",
+    "だれを|笑顔に|したい？",
+    "これから|やってみたい|ことは何？",
+    "ほっと|できるのは、|どんな|とき？",
+    "何でも|できると|したら、|何をする？",
+    "いま|できる、|小さな|一歩は何？"
+  ];
+
+  const questionEl = document.getElementById("question");
+  let current = -1;
+
+  function showQuestion() {
+    // いま出ている質問をのぞいて選ぶので、同じ質問は続かない
+    const others = questions.map((_, i) => i).filter((i) => i !== current);
+    current = others[Math.floor(Math.random() * others.length)];
+
+    questionEl.textContent = "";
+    questions[current].split("|").forEach((part, i) => {
+      if (i > 0) questionEl.append(document.createElement("wbr"));
+      questionEl.append(part);
+    });
+  }
+
+  document.getElementById("next").addEventListener("click", showQuestion);
+  showQuestion();
+</script>
+</body>
+</html>
